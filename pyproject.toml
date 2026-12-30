@@ -1,6 +1,6 @@
 [project]
 name = "memweave-core"
-version = "0.1.1"
+version = "0.1.2"
 description = "Local SQLite hybrid retrieval for application-owned records"
 readme = "README.md"
 license = "MIT"
