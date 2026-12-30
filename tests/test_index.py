@@ -133,6 +133,15 @@ def test_rank():
     assert fuse(semantic, lexical, weights=(0.5, 0.5), boost=lambda *_: 2).rows[
         0
     ].score == pytest.approx(1.2)
+    extra = [row("hidden", 1), row("y", 99), row("y", 98), row("x", 1)]
+    extended = fuse(semantic, lexical, extra=extra, keep=lambda key: key != "hidden")
+    assert extended.extra_ranks == {"y": 1, "x": 2}
+    both, only = extended.rows
+    assert both.score == pytest.approx(1 + 0.5 * 61 / 62)
+    assert only.path == "y" and only.score == 0.5
+    assert only.vector_score is None and only.text_score is None
+    for options in ({"weights": (0.7, 0.3)}, {"vector_only": True}):
+        assert fuse(semantic, lexical, extra=extra, **options) == fuse(semantic, lexical, **options)
     assert build_fts_query('a" OR ?') == '"a" AND "OR"'
 
 
