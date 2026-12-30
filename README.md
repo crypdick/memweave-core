@@ -87,3 +87,10 @@ records and local SQLite, no model server. Derived from the MIT-licensed
 cache fingerprints, keyword conversion and native chunk queries. The record
 adapter uses a dedicated schema; use the lower-level APIs for legacy stores,
 not the record constructor. See [LICENSE](LICENSE).
+
+## Versioning
+
+After checks pass on `main`, CI bumps the patch version, updates `uv.lock`,
+builds the package and pushes the release commit and `vX.Y.Z` tag together.
+For a minor or major release, run `uv version --bump minor` or
+`uv version --bump major` and commit both files. CI keeps that version.
